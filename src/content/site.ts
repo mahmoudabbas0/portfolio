@@ -4,7 +4,13 @@
  */
 
 export type NavItem = { id: SectionId; label: string };
-export type SectionId = "hero" | "about" | "projects" | "skills" | "experience" | "contact";
+export type SectionId =
+  | "hero"
+  | "about"
+  | "projects"
+  | "skills"
+  | "experience"
+  | "contact";
 
 export type Project = {
   slug: string;
@@ -49,7 +55,8 @@ export const site = {
   name: "Mahmoud Abbas",
   handle: "mahmoud_abbas",
   role: "Frontend Engineer",
-  tagline: "I build fast, bilingual React & Next.js products — dashboards, storefronts and everything in between.",
+  tagline:
+    "I build fast, bilingual React & Next.js products — dashboards, storefronts and everything in between.",
   location: "Cairo, Egypt",
   year: "2026", // footer copyright (static so the page prerenders fully)
 
@@ -79,16 +86,34 @@ export const site = {
     {
       slug: "t-car",
       title: "T-Car",
-      tagline: "Car rental marketplace — find, compare and book cars across Saudi Arabia.",
+      tagline:
+        "Car rental marketplace — find, compare and book cars across Saudi Arabia.",
       description:
         "A bilingual (Arabic/English, RTL/LTR) car rental platform where customers find cars by city, airport or train station, filter and compare offers from rental companies, and book daily, monthly or international rentals. I built the Next.js App Router frontend end to end: URL-driven listing filters with pagination, car details and the full booking flow (coupons, Tabby/Tamara and wallet payments, extensions, cancellations and ratings), phone OTP sign-in with NextAuth, Google Maps location, Firebase push notifications, and the customer account — bookings, wallet, bank accounts and loyalty points. Mutations run through server actions with Zod validation, backed by 130+ Vitest test files.",
       year: "2026",
       role: "Frontend",
-      stack: ["Next.js 15", "TypeScript", "next-intl", "NextAuth", "Tailwind", "Zod", "Zustand", "Vitest"],
+      stack: [
+        "Next.js 15",
+        "TypeScript",
+        "next-intl",
+        "NextAuth",
+        "Tailwind",
+        "Zod",
+        "Zustand",
+        "Vitest",
+      ],
       links: { live: "https://t-car.app/en" },
       screens: {
-        desktop: { src: "/projects/t-car/desktop.webp", width: 1280, height: 5691 },
-        mobile: { src: "/projects/t-car/mobile.webp", width: 440, height: 5934 },
+        desktop: {
+          src: "/projects/t-car/desktop.webp",
+          width: 1280,
+          height: 5691,
+        },
+        mobile: {
+          src: "/projects/t-car/mobile.webp",
+          width: 440,
+          height: 5934,
+        },
         alt: "T-Car car rental marketplace",
       },
     },
@@ -100,18 +125,39 @@ export const site = {
         "A bilingual (Arabic/English) recruitment platform connecting healthcare professionals with employers. In phase one I led the frontend architecture and technical decisions and shaped the overall product direction — setting up the Next.js App Router foundation with next-intl, TanStack Query and a shadcn/ui design system. I built the home page, server-side job search with filters, SEO metadata and structured data, job details, applications and saved jobs; the candidate profile with experience, education, skills and credentials; role-based auth for candidates and employers with Google and LinkedIn sign-in; the employer dashboard with a multi-step job-post form, job management and applicant review; and Firebase push notifications with a role-aware notification drawer.",
       year: "2026",
       role: "Frontend Lead",
-      stack: ["Next.js 16", "TypeScript", "TanStack Query", "next-intl", "shadcn/ui", "NextAuth", "Zod", "Firebase"],
-      links: { live: "https://www.joocare.com/en", repo: "https://github.com/Nami-Design-New/joocare" },
+      stack: [
+        "Next.js 16",
+        "TypeScript",
+        "TanStack Query",
+        "next-intl",
+        "shadcn/ui",
+        "NextAuth",
+        "Zod",
+        "Firebase",
+      ],
+      links: {
+        live: "https://www.joocare.com/en",
+        repo: "https://github.com/Nami-Design-New/joocare",
+      },
       screens: {
-        desktop: { src: "/projects/joocare/desktop.webp", width: 1280, height: 6621 },
-        mobile: { src: "/projects/joocare/mobile.webp", width: 440, height: 7897 },
+        desktop: {
+          src: "/projects/joocare/desktop.webp",
+          width: 1280,
+          height: 6621,
+        },
+        mobile: {
+          src: "/projects/joocare/mobile.webp",
+          width: 440,
+          height: 7897,
+        },
         alt: "JooCare healthcare hiring platform",
       },
     },
     {
       slug: "nuaris",
       title: "Nuaris",
-      tagline: "Yacht reservation system with live availability and calendar booking.",
+      tagline:
+        "Yacht reservation system with live availability and calendar booking.",
       description:
         "A live yacht booking platform with availability checks, calendar-driven reservation flows and backend validation. I shipped the booking experience and focused hard on performance — cutting initial page load time by 25% and reaching a 90+ Lighthouse performance score on mobile.",
       year: "2025",
@@ -119,8 +165,16 @@ export const site = {
       stack: ["Booking flows", "Calendars", "Performance"],
       links: { live: "https://frontend.nuaris.co" },
       screens: {
-        desktop: { src: "/projects/nuaris/desktop.webp", width: 1280, height: 4101 },
-        mobile: { src: "/projects/nuaris/mobile.webp", width: 440, height: 7897 },
+        desktop: {
+          src: "/projects/nuaris/desktop.webp",
+          width: 1280,
+          height: 4101,
+        },
+        mobile: {
+          src: "/projects/nuaris/mobile.webp",
+          width: 440,
+          height: 7897,
+        },
         alt: "Nuaris yacht booking site",
       },
     },
@@ -132,18 +186,34 @@ export const site = {
         "Marketplace UI flows for browsing categories, viewing listings and posting items on a local buying-and-selling platform. Built responsive listing pages and reusable components with the Next.js App Router, TypeScript, shadcn/ui, Tailwind, Zod and Zustand, using SSR/SSG patterns.",
       year: "2025",
       role: "Frontend",
-      stack: ["Next.js", "TypeScript", "shadcn/ui", "Tailwind", "Zustand", "Zod"],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "shadcn/ui",
+        "Tailwind",
+        "Zustand",
+        "Zod",
+      ],
       links: { live: "https://ditchit.com" },
       screens: {
-        desktop: { src: "/projects/ditchit/desktop.webp", width: 1280, height: 6222 },
-        mobile: { src: "/projects/ditchit/mobile.webp", width: 440, height: 7897 },
+        desktop: {
+          src: "/projects/ditchit/desktop.webp",
+          width: 1280,
+          height: 6222,
+        },
+        mobile: {
+          src: "/projects/ditchit/mobile.webp",
+          width: 440,
+          height: 7897,
+        },
         alt: "Ditchit local marketplace",
       },
     },
     {
       slug: "monsbah",
       title: "Monsbah",
-      tagline: "Fashion e-commerce — consumer storefront and merchant dashboard.",
+      tagline:
+        "Fashion e-commerce — consumer storefront and merchant dashboard.",
       description:
         "Migrated the public storefront from React CSR to the Next.js 15 App Router for proper SSR and SEO readiness. Built merchant dashboard and consumer storefront flows across 5 product categories with React Hook Form and Zod, plus the SEO foundations: dynamic metadata, localized XML sitemaps, canonical tags, hreflang and a custom robots.txt.",
       year: "2025",
@@ -151,8 +221,16 @@ export const site = {
       stack: ["Next.js 15", "React Hook Form", "Zod", "SEO", "i18n"],
       links: { live: "https://monsbah.com" },
       screens: {
-        desktop: { src: "/projects/monsbah/desktop.webp", width: 1280, height: 5493 },
-        mobile: { src: "/projects/monsbah/mobile.webp", width: 440, height: 7897 },
+        desktop: {
+          src: "/projects/monsbah/desktop.webp",
+          width: 1280,
+          height: 5493,
+        },
+        mobile: {
+          src: "/projects/monsbah/mobile.webp",
+          width: 440,
+          height: 7897,
+        },
         alt: "Monsbah fashion storefront",
       },
     },
@@ -167,8 +245,16 @@ export const site = {
       stack: ["React", "TanStack Table", "RTL/LTR", "Chat", "Payments"],
       links: { live: "https://tasamii.com" },
       screens: {
-        desktop: { src: "/projects/tasamii/desktop.webp", width: 1280, height: 1872 },
-        mobile: { src: "/projects/tasamii/mobile.webp", width: 440, height: 3022 },
+        desktop: {
+          src: "/projects/tasamii/desktop.webp",
+          width: 1280,
+          height: 1872,
+        },
+        mobile: {
+          src: "/projects/tasamii/mobile.webp",
+          width: 440,
+          height: 3022,
+        },
         alt: "Tasamii goal-coaching platform",
       },
     },
@@ -178,15 +264,47 @@ export const site = {
   homeProjects: ["monsbah", "ditchit", "joocare"],
 
   skills: [
-    { label: "Languages", items: ["HTML5", "CSS3", "JavaScript", "TypeScript"] },
+    {
+      label: "Languages",
+      items: ["HTML5", "CSS3", "JavaScript", "TypeScript"],
+    },
     { label: "Frameworks", items: ["React", "Next.js", "React Router"] },
-    { label: "State & Data", items: ["Redux Toolkit", "Redux Thunk", "TanStack Query", "TanStack Table", "Zustand"] },
+    {
+      label: "State & Data",
+      items: [
+        "Redux Toolkit",
+        "Redux Thunk",
+        "TanStack Query",
+        "TanStack Table",
+        "Zustand",
+      ],
+    },
     { label: "Forms", items: ["React Hook Form", "Zod", "Yup"] },
     {
       label: "Styling",
-      items: ["Tailwind CSS", "SASS/SCSS", "shadcn/ui", "Styled Components", "CSS Modules", "Bootstrap"],
+      items: [
+        "Tailwind CSS",
+        "SASS/SCSS",
+        "shadcn/ui",
+        "Styled Components",
+        "CSS Modules",
+        "Bootstrap",
+      ],
     },
-    { label: "Tools & Backend", items: ["Git", "GitHub", "Axios", "REST APIs", "i18next", "Firebase", "Supabase", "Node.js", "Express"] },
+    {
+      label: "Tools & Backend",
+      items: [
+        "Git",
+        "GitHub",
+        "Axios",
+        "REST APIs",
+        "i18next",
+        "Firebase",
+        "Supabase",
+        "Node.js",
+        "Express",
+      ],
+    },
   ] satisfies SkillGroup[],
 
   experience: [
@@ -210,7 +328,9 @@ export const site = {
       role: "Frontend & Mobile Cross-Platform Program",
       company: "Information Technology Institute (ITI)",
       period: "Nov 2023 — Apr 2024",
-      points: ["Intensive training program — Frontend & Mobile Cross-Platform track."],
+      points: [
+        "Intensive training program — Frontend & Mobile Cross-Platform track.",
+      ],
     },
     {
       hash: "0c4e9a1",
@@ -225,8 +345,14 @@ export const site = {
   contact: {
     email: "mahmoudabbas393@gmail.com",
     phone: "+20 128 193 5436",
-    github: { handle: "mahmoudabbs", url: "https://github.com/mahmoudabbs" },
-    linkedin: { handle: "mahmoudabbasdev", url: "https://www.linkedin.com/in/mahmoudabbasdev" },
+    github: {
+      handle: "mahmoudabbas0",
+      url: "https://github.com/mahmoudabbas0",
+    },
+    linkedin: {
+      handle: "mahmoudabbasdev",
+      url: "https://www.linkedin.com/in/mahmoudabbasdev",
+    },
     cv: "/cv.pdf",
   } satisfies Contact,
 
