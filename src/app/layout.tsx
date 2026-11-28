@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { Preloader } from "@/components/preloader/preloader";
 import { CommandTerminal } from "@/components/terminal/command-terminal";
 import { SiteCursor } from "@/components/cursor/site-cursor";
+import { LinkClickTracker } from "@/components/analytics/link-click-tracker";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
@@ -19,6 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description = `${site.name} — ${site.role} in ${site.location}. ${site.tagline}`;
+// Umami's website ID is public; an env var can override it for another deployment.
+const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || "c7f535de-adb4-49d5-9a28-b0242ce434c5";
+const analyticsEnabled = process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -74,6 +79,12 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
           {modal}
           <CommandTerminal />
           <SiteCursor />
+          {analyticsEnabled && (
+            <>
+              <LinkClickTracker />
+              <Script src="https://cloud.umami.is/script.js" data-website-id={umamiWebsiteId} strategy="afterInteractive" />
+            </>
+          )}
         </SmoothScroll>
       </body>
     </html>

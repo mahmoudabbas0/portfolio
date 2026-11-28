@@ -29,6 +29,12 @@ pnpm build      # production build
 
 All text lives in [`src/content/site.ts`](src/content/site.ts) — bio, projects, skills, experience, contacts and the preloader lines. Project media goes in `public/projects/<slug>/`, the CV in `public/cv.pdf`.
 
+## Visitor analytics
+
+The portfolio uses [Umami Cloud](https://cloud.umami.is) for anonymous page views and link clicks. The website ID is configured in `src/app/layout.tsx`; no Vercel environment variable is required. Tracking runs on production builds, excluding Vercel preview deployments. Deploy the site to start collecting data. To use a different Umami website, set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` in Vercel and redeploy.
+
+Page views are recorded automatically. Clicks on links are recorded as `link_click` events with `kind` and `destination` properties. Email addresses, phone numbers, and URL query strings are excluded from click event data. The dashboard is in Umami; this does not identify visitors by name.
+
 ## 3D models
 
 Models are built by Python scripts in [`blender/`](blender/) and sent to a running Blender (5.x, with the Blender Lab **MCP** extension) through [`tools/blender_bridge.py`](tools/blender_bridge.py):
