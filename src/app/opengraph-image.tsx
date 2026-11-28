@@ -6,10 +6,10 @@ export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#111318";
-const MUTED = "#646A78";
-const ACCENT = "#FF9A5C";
-const ACCENT_TEXT = "#C2410C";
+const INK = "#0B1D32";
+const MUTED = "#52677C";
+const ACCENT = "#62C7E8";
+const ACCENT_TEXT = "#126584";
 
 export default function OpengraphImage() {
   const stack = ["React", "Next.js", "TypeScript", "Tailwind"];
@@ -20,7 +20,7 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#EEF0F4",
+          background: "#F8FAFD",
           padding: 72,
           justifyContent: "space-between",
           alignItems: "center",
@@ -35,7 +35,7 @@ export default function OpengraphImage() {
             {site.role}
             <div style={{ display: "flex", width: 22, height: 8, background: ACCENT, marginLeft: 10, marginTop: 22 }} />
           </div>
-          <div style={{ display: "flex", fontSize: 28, color: "#353A45", marginTop: 28, lineHeight: 1.35 }}>
+          <div style={{ display: "flex", fontSize: 28, color: "#344E67", marginTop: 28, lineHeight: 1.35 }}>
             {site.tagline}
           </div>
           <div style={{ display: "flex", gap: 12, marginTop: 36 }}>
@@ -47,8 +47,8 @@ export default function OpengraphImage() {
                   fontSize: 22,
                   color: INK,
                   background: "#FFFFFF",
-                  border: "2px solid #D9DDE5",
-                  borderBottom: "6px solid #D9DDE5",
+                  border: "2px solid #C9D7E4",
+                  borderBottom: "6px solid #C9D7E4",
                   borderRadius: 10,
                   padding: "8px 16px",
                 }}
@@ -66,7 +66,7 @@ export default function OpengraphImage() {
             height: 300,
             borderRadius: 48,
             background: "#FFFFFF",
-            border: "2px solid #D9DDE5",
+            border: "2px solid #C9D7E4",
             boxShadow: "0 30px 60px -20px rgba(17,19,24,0.25)",
             alignItems: "center",
             justifyContent: "center",

@@ -42,18 +42,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EEF0F4",
-  colorScheme: "light",
+  themeColor: "#0B1D32",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="dark"
       data-preloading=""
       suppressHydrationWarning
       className={`${geistSans.variable} ${jetbrainsMono.variable} antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}` }} />
+      </head>
       <body className="min-h-dvh">
         <a
           href="#main"

@@ -21,7 +21,7 @@ export function ProjectStack({ projects }: { projects: Project[] }) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const items = gsap.utils.toArray<HTMLElement>("[data-stack-item]");
         items.forEach((item, i) => {
           const next = items[i + 1];
@@ -42,12 +42,12 @@ export function ProjectStack({ projects }: { projects: Project[] }) {
   );
 
   return (
-    <ol ref={root} className="flex flex-col gap-[22vh] pb-[12vh] [--tab:2.75rem] md:[--tab:3.25rem]">
+    <ol ref={root} className="flex flex-col gap-8 pb-8 [--tab:2.75rem] md:gap-[22vh] md:pb-[12vh] md:[--tab:3.25rem]">
       {projects.map((p, i) => (
         <li
           key={p.slug}
           data-stack-item
-          className="sticky"
+          className="static md:sticky"
           style={{ top: `calc(var(--header-h) + 1rem + ${i} * var(--tab))` }}
         >
           <div data-stack-layer className="will-change-transform">
@@ -65,6 +65,7 @@ function ProjectCard({ project: p, index: i }: { project: Project; index: number
   const canHover = () => window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
 
   const onEnter = () => {
+    if (!canHover()) return;
     card.current?.querySelector<HTMLVideoElement>("video[data-preview]")?.play().catch(() => {});
   };
   const onMove = (e: React.PointerEvent) => {
@@ -119,7 +120,7 @@ function ProjectCard({ project: p, index: i }: { project: Project; index: number
 
         {/* Folder body */}
         <article
-          className={`relative grid h-[min(68svh,620px)] gap-6 overflow-hidden rounded-2xl border border-line bg-surface p-5 transition-[border-color,box-shadow] duration-300 group-hover:border-accent/60 group-hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent),0_30px_80px_-30px_color-mix(in_srgb,var(--accent)_35%,transparent)] group-focus-visible:border-accent sm:p-8 md:grid-cols-[1fr_1.15fr] md:gap-10 md:p-10 ${
+          className={`project-folder relative grid min-h-[25rem] gap-6 overflow-hidden rounded-2xl border border-line p-5 transition-[border-color,box-shadow] duration-300 group-hover:border-accent/60 group-hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent)_25%,transparent),0_30px_80px_-30px_color-mix(in_srgb,var(--accent)_35%,transparent)] group-focus-visible:border-accent sm:p-8 md:h-[min(68svh,620px)] md:min-h-0 md:grid-cols-[1fr_1.15fr] md:gap-10 md:p-10 ${
             i % 4 === 0 ? "rounded-tl-none" : ""
           }`}
         >
@@ -143,6 +144,7 @@ function ProjectCard({ project: p, index: i }: { project: Project; index: number
             </p>
           </div>
 
+          <ProjectMedia project={p} index={i} sizes="(max-width: 767px) 90vw, 45vw" className="flex h-44 min-h-0 sm:h-56 md:hidden" />
           <ProjectMedia project={p} index={i} className="hidden min-h-0 md:flex" />
 
           <div data-stack-shade aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#111318] opacity-0" />

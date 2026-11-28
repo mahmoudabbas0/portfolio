@@ -1,63 +1,53 @@
 import { site } from "@/content/site";
-import { CityWalkStage } from "@/components/experience/city-walk-stage";
+// import { CityWalkStage } from "@/components/experience/city-walk-stage";
 
-/**
- * Experience. Desktop: a scroll-driven city walk with a stop per entry (oldest → newest).
- * Phones / reduced motion (and the server-rendered HTML): the `git log` timeline below.
- */
+/** Work and education share one scroll-revealed timeline. */
 export function Experience() {
-  const chronological = [...site.experience].reverse();
-
-  const timeline = (
-    <div className="px-4 py-24 sm:px-8 md:py-32">
+  return (
+    <section id="experience" className="paper-section relative px-4 py-24 sm:px-8 md:py-32">
+      {/* 3D city walk is paused, not removed. Restore the import and stage when needed.
+          <CityWalkStage entries={[...site.experience].reverse()} fallback={timeline} /> */}
       <div className="mx-auto w-full max-w-6xl">
         <p className="mb-10 font-mono text-sm text-muted">
-          <span className="text-accent-strong">~/</span>experience
+          <span className="text-accent-strong">~/</span>journey
         </p>
         <h2 data-reveal className="mb-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-          Experience<span className="text-accent-strong">.</span>
+          Experience &amp; education<span className="text-accent-strong">.</span>
         </h2>
-        <p data-reveal className="mb-14 font-mono text-sm text-muted">
-          <span className="text-accent-strong">$</span> git log --author=&quot;{site.name}&quot; --oneline
+        <p data-reveal className="mb-16 max-w-2xl text-lg text-muted">
+          From engineering foundations to building products for the web.
         </p>
 
-        <ol data-timeline className="relative pl-10">
-          <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-2 w-px bg-line" />
-          <span aria-hidden="true" data-timeline-line className="absolute bottom-0 left-[5px] top-2 w-px origin-top bg-accent" />
-
-          {site.experience.map((e) => (
-            <li key={e.hash} data-reveal className="relative mb-16 last:mb-0">
+        <ol data-timeline className="relative space-y-10 pl-8 md:space-y-14 md:pl-0">
+          <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-2 w-px bg-line md:left-1/2" />
+          <span aria-hidden="true" data-timeline-line className="absolute bottom-0 left-[5px] top-2 w-px origin-top bg-accent md:left-1/2" />
+          {site.experience.map((entry, index) => (
+            <li key={entry.hash} data-reveal className="relative md:grid md:grid-cols-2 md:gap-16">
               <span
                 aria-hidden="true"
                 data-timeline-dot
-                className="absolute -left-10 top-1.5 size-[11px] rounded-full bg-accent ring-4 ring-bg"
+                className="absolute -left-[27px] top-7 z-10 size-[11px] rounded-full bg-accent ring-4 ring-bg md:left-1/2 md:-translate-x-[5px]"
               />
-              <p className="font-mono text-sm">
-                <span className="text-accent-strong">commit {e.hash}</span>
-                <span className="text-muted"> ({e.period})</span>
-              </p>
-              <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">
-                {e.role} <span className="text-muted">@ {e.company}</span>
-              </h3>
-              {e.location && <p className="mt-1 font-mono text-xs text-muted">{e.location}</p>}
-              <ul className="mt-4 space-y-2 text-fg/75">
-                {e.points.map((pt) => (
-                  <li key={pt} className="flex gap-3">
-                    <span className="font-mono text-accent-strong">+</span>
-                    {pt}
-                  </li>
-                ))}
-              </ul>
+              <article className={`journey-card rounded-2xl border border-line p-6 sm:p-8 ${index % 2 === 0 ? "md:col-start-1" : "md:col-start-2"}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.14em]">
+                  <span className="text-accent-strong">{entry.kind}</span>
+                  <span className="text-muted">{entry.period}</span>
+                </div>
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{entry.role}</h3>
+                <p className="mt-2 font-mono text-sm text-muted">{entry.company}{entry.location ? ` · ${entry.location}` : ""}</p>
+                <ul className="mt-6 space-y-3 text-sm leading-relaxed text-fg/80 sm:text-base">
+                  {entry.points.map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span aria-hidden="true" className="font-mono text-accent-strong">+</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             </li>
           ))}
         </ol>
       </div>
-    </div>
-  );
-
-  return (
-    <section id="experience" className="relative">
-      <CityWalkStage entries={chronological} fallback={timeline} />
     </section>
   );
 }

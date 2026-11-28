@@ -11,7 +11,10 @@ gsap.registerPlugin(useGSAP);
 const DURATION = 1.1;
 const EASE = "power3.inOut";
 
-const findCard = (slug: string) => document.querySelector<HTMLElement>(`[data-project-card="${slug}"]`);
+const findCard = (slug: string) =>
+  [...document.querySelectorAll<HTMLElement>(`[data-project-card="${slug}"]`)].find(
+    (card) => card.getClientRects().length > 0,
+  );
 
 /** The card's on-screen box (includes the stack's scale), as left/top/width/height. */
 const boxOf = (el: HTMLElement) => {
@@ -37,7 +40,7 @@ export function ProjectOverlay({ slug, children }: { slug: string; children: Rea
   const state = useRef<"opening" | "open" | "closing">("opening");
   const flipped = useRef(false); // true when the open animation ran (vs. plain fade)
 
-  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)").matches;
 
   useGSAP(
     () => {

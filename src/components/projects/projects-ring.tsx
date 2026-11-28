@@ -10,7 +10,7 @@ import { PRELOADER_DONE, isPreloading } from "@/lib/lenis";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { CARD_RADIUS, CARD_W, loadRingAssets, type RingAssets } from "./ring-assets";
 import type { RingControl, ScreenBox } from "./projects-ring-canvas";
-import { ProjectStack } from "./project-stack";
+import { ProjectTabs } from "./project-tabs";
 
 const RingCanvas = dynamic(() => import("./projects-ring-canvas"), { ssr: false });
 
@@ -21,7 +21,7 @@ const HERE = "/projects";
  * The ring spins on its own, slows down under the pointer and can be dragged.
  * Clicking a card flies it out to face the viewer; a DOM copy of it then takes its place so the
  * project overlay can run its usual flip-open from that box (and flip back into it on close).
- * Reduced motion → the regular folder stack.
+ * Reduced motion uses project tabs.
  */
 export function ProjectsRing({ projects }: { projects: Project[] }) {
   const reduced = useReducedMotion();
@@ -104,7 +104,7 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
     else hide();
   }, [pathname]);
 
-  if (reduced) return <ProjectStack projects={projects} />;
+  if (reduced) return <ProjectTabs projects={projects} />;
 
   const overlayOpen = pathname !== HERE;
 

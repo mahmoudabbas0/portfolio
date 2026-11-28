@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getProject, site } from "@/content/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -24,10 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 }
 
 /** Direct visit / refresh of a project URL: a full page instead of the overlay. */
-export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
-  const found = getProject(slug);
-  if (!found) notFound();
+export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
     <>
       <Header />
@@ -37,9 +35,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             ← cd ../projects
           </Link>
         </div>
-        <ProjectDetail project={found.project} index={found.index} />
+        <Suspense fallback={<p role="status" className="mx-auto max-w-5xl px-4 py-16 font-mono text-sm text-muted sm:px-8">Opening project…</p>}>
+          <ProjectPageContent params={params} />
+        </Suspense>
       </main>
       <Footer />
     </>
   );
+}
+
+async function ProjectPageContent({ params }: Pick<PageProps<"/projects/[slug]">, "params">) {
+  const { slug } = await params;
+  const found = getProject(slug);
+  if (!found) notFound();
+  return <ProjectDetail project={found.project} index={found.index} />;
 }

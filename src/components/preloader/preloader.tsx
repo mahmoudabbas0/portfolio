@@ -159,7 +159,7 @@ export function Preloader() {
           .to(
             el,
             {
-              backgroundColor: "rgba(238,240,244,0)",
+              backgroundColor: "rgba(248,250,253,0)",
               duration: 0.7,
               ease: "power1.out",
             },

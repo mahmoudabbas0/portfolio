@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import Image from "next/image";
 import { Section } from "@/components/ui/section";
 
 export function About() {
@@ -6,10 +7,9 @@ export function About() {
   return (
     <Section id="about" label="about">
       <div className="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
-        <div data-reveal className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
+        <div data-reveal className="portrait-frame relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-surface md:max-w-none">
           {portrait ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={portrait} alt={site.name} className="size-full object-cover" />
+            <Image src={portrait} alt={`Portrait of ${site.name}`} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover object-center" />
           ) : (
             <div
               className="grid size-full place-items-center font-mono text-sm text-muted"
@@ -41,7 +41,7 @@ export function About() {
             {stats.map((s) => (
               <div key={s.label} className="border-l border-accent/50 pl-4">
                 <dt className="font-mono text-xs text-muted">{s.label}</dt>
-                <dd className="mt-1 text-4xl font-semibold tabular-nums sm:text-5xl">
+                <dd className="mt-1 text-3xl font-semibold tabular-nums sm:text-5xl">
                   <span data-count={s.value}>{s.value}</span>
                   <span className="text-accent-strong">{s.suffix}</span>
                 </dd>

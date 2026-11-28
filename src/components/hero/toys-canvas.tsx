@@ -21,8 +21,8 @@ export type ToysInput = {
   onReady: () => void;
 };
 
-const ACCENT = new THREE.Color("#FF8A4C");
-const CHARCOAL = new THREE.Color("#2A2D36");
+const ACCENT = new THREE.Color("#62C7E8");
+const CHARCOAL = new THREE.Color("#172E48");
 const { damp, clamp } = THREE.MathUtils;
 const easeOutBack = (x: number) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2);
 
@@ -151,6 +151,20 @@ function Toys({ progress, pointer, entered, reduced, onReady }: ToysInput) {
 
   useLayoutEffect(() => {
     scene.traverse((o) => void rest(o)); // before anything below moves or hides an object
+    // Retint the authored Blender materials without changing the original model file.
+    scene.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach((material) => {
+        if (!(material instanceof THREE.MeshStandardMaterial)) return;
+        if (material.name.startsWith("Accent") || material.name.startsWith("Glow")) {
+          material.color.copy(ACCENT);
+          if (material.name.startsWith("Glow")) material.emissive.copy(ACCENT);
+        } else if (material.name.startsWith("Charcoal")) {
+          material.color.copy(CHARCOAL);
+        }
+      });
+    });
     const list: Toy[] = [];
     scene.children.forEach((root, i) => {
       const r = rest(root);
@@ -282,7 +296,7 @@ export default function ToysCanvas({ active, ...input }: ToysInput & { active: b
       <Environment resolution={128}>
         <Lightformer form="rect" intensity={3} position={[-5, 5, 5]} scale={[6, 4, 1]} />
         <Lightformer form="rect" intensity={1.4} position={[5, 0, 4]} scale={[4, 6, 1]} color="#DDE6FF" />
-        <Lightformer form="ring" intensity={2.2} position={[0, 4, -6]} scale={5} color="#FF8A4C" />
+        <Lightformer form="ring" intensity={2.2} position={[0, 4, -6]} scale={5} color="#62C7E8" />
       </Environment>
       <Toys {...input} />
     </Canvas>

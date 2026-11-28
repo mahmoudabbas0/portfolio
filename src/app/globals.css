@@ -1,19 +1,36 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* Design tokens — light (cool gray) with a soft-orange accent */
+/* Navy and ice blue: dark is the initial theme. */
 :root {
-  --bg: #eef0f4;
-  --surface: #ffffff;
-  --surface-2: #f6f7f9;
-  --line: #d9dde5;
-  --fg: #111318;
-  --muted: #646a78;
-  --accent: #ff9a5c; /* fills: buttons, bars, dots, the logo cursor */
-  --accent-strong: #c2410c; /* orange text/strokes — readable on light backgrounds */
-  --accent-ink: #111318; /* text on accent fills */
+  --bg: #0b1d32;
+  --surface: #172e48;
+  --surface-2: #203b58;
+  --line: #36536f;
+  --fg: #f8fafd;
+  --muted: #aec1d3;
+  --accent: #62c7e8;
+  --accent-strong: #94e0f5;
+  --accent-ink: #0b1d32;
+  --electric: #7197ff;
   --header-h: 4.5rem;
 }
+
+html[data-theme="light"] {
+  --bg: #f8fafd;
+  --surface: #ffffff;
+  --surface-2: #eaf2f8;
+  --line: #c9d7e4;
+  --fg: #0b1d32;
+  --muted: #52677c;
+  --accent-strong: #126584;
+  --electric: #376fe4;
+  color-scheme: light;
+}
+
+.theme-moon { display: none; }
+html[data-theme="light"] .theme-moon { display: inline; }
+html[data-theme="light"] .theme-sun { display: none; }
 
 /* Tailwind v4 resets buttons to the default cursor; every clickable control gets a pointer. */
 @layer base {
@@ -31,15 +48,17 @@
   }
 }
 
-/* Terminal windows (preloader, Ctrl K) stay dark on the light page */
+/* Terminal windows stay navy in both themes. */
 .term-dark {
-  --bg: #14161c;
-  --surface: #1b1d24;
-  --surface-2: #23262f;
-  --line: #323642;
-  --fg: #eceef2;
-  --muted: #9298a6;
-  --accent-strong: #ffad7a;
+  --bg: #0b1d32;
+  --surface: #172e48;
+  --surface-2: #203b58;
+  --line: #36536f;
+  --fg: #f8fafd;
+  --muted: #aec1d3;
+  --accent: #62c7e8;
+  --accent-strong: #94e0f5;
+  --accent-ink: #0b1d32;
   color: var(--fg);
 }
 
@@ -59,7 +78,7 @@
 
 html {
   background: var(--bg);
-  color-scheme: light;
+  color-scheme: dark;
   scroll-padding-top: var(--header-h);
 }
 
@@ -67,6 +86,117 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A quiet paper grain behind section content; cards retain their solid surfaces. */
+.paper-section {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 45% at 8% 14%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 75%),
+    radial-gradient(ellipse 44% 40% at 92% 90%, color-mix(in srgb, var(--electric) 10%, transparent), transparent 78%),
+    var(--bg);
+}
+.paper-section#projects,
+.paper-section#contact {
+  --bg: #0b1d32;
+  --surface: #172e48;
+  --surface-2: #203b58;
+  --line: #36536f;
+  --fg: #f8fafd;
+  --muted: #aec1d3;
+  --accent-strong: #94e0f5;
+  --electric: #7197ff;
+  color: var(--fg);
+  background:
+    radial-gradient(ellipse 65% 55% at 95% 3%, rgb(76 164 232 / 0.22), transparent 72%),
+    radial-gradient(ellipse 55% 60% at 0% 95%, rgb(40 91 177 / 0.23), transparent 72%),
+    linear-gradient(140deg, #0b1d32, #112b48 55%, #0b1d32);
+}
+.paper-section#skills {
+  background:
+    radial-gradient(ellipse 55% 50% at 98% 8%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 75%),
+    linear-gradient(160deg, var(--bg), color-mix(in srgb, var(--surface-2) 44%, var(--bg)));
+}
+.paper-section#experience {
+  background:
+    radial-gradient(ellipse 50% 55% at 10% 80%, color-mix(in srgb, var(--electric) 11%, transparent), transparent 76%),
+    var(--bg);
+}
+.paper-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/paper-grain.svg");
+  background-size: 180px 180px;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+html[data-theme="dark"] .paper-section::before {
+  opacity: 0.08;
+  mix-blend-mode: screen;
+}
+
+#hero {
+  background:
+    radial-gradient(ellipse 42% 42% at 76% 33%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 78%),
+    radial-gradient(ellipse 42% 45% at 22% 75%, color-mix(in srgb, var(--electric) 14%, transparent), transparent 78%),
+    var(--bg);
+}
+.hero-name-accent {
+  background: linear-gradient(110deg, var(--accent-strong), var(--electric));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-primary {
+  background: linear-gradient(115deg, var(--accent), #8edfff 53%, #70a8ff);
+  box-shadow: 0 12px 32px -14px rgb(55 111 228 / 0.64);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.hero-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -12px rgb(55 111 228 / 0.7);
+}
+.project-folder,
+.skill-card,
+.journey-card,
+.contact-card {
+  background:
+    radial-gradient(ellipse 85% 90% at 100% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 78%),
+    linear-gradient(150deg, color-mix(in srgb, var(--surface) 88%, white), var(--surface));
+  box-shadow: 0 22px 52px -42px rgb(12 35 66 / 0.72);
+}
+.skill-card {
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 22px 42px -28px color-mix(in srgb, var(--electric) 48%, transparent);
+}
+.portrait-frame {
+  box-shadow: 14px 14px 0 -5px color-mix(in srgb, var(--accent) 32%, transparent), 0 28px 55px -36px rgb(10 35 70 / 0.58);
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-stage {
+    height: auto;
+    overflow: visible;
+    padding: calc(var(--header-h) + 2rem) 1rem 4rem;
+  }
+  .projects-breadcrumbs {
+    position: relative;
+    inset: auto;
+    margin-bottom: 2rem;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-primary,
+  .skill-card { transition: none; }
+  .hero-primary:hover,
+  .skill-card:hover { transform: none; }
 }
 
 ::selection {
@@ -292,16 +422,6 @@ html[data-site-cursor] [data-cursor] :is(a, button) {
   .city-chapter ul > li { margin: 0; }
 }
 
-/* Phone hero: the pre-rendered toys bob gently */
-@keyframes toys-float {
-  50% {
-    transform: translateY(-10px) rotate(-1deg);
-  }
-}
-.toys-float {
-  animation: toys-float 6s ease-in-out infinite;
-}
-
 /* Footer bugs: "// bug fixed ✓" floats up from a squashed bug */
 @keyframes bug-toast {
   0% {
@@ -323,9 +443,6 @@ html[data-site-cursor] [data-cursor] :is(a, button) {
 
 @media (prefers-reduced-motion: reduce) {
   .cursor-blink {
-    animation: none;
-  }
-  .toys-float {
     animation: none;
   }
   .bug-toast {

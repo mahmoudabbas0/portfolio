@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site, type SectionId } from "@/content/site";
 import { Logo } from "@/components/brand/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { OPEN_TERMINAL, lockScroll, scrollToSection } from "@/lib/lenis";
 
 /** Nav left, logo right. Hides on scroll down, returns on scroll up, highlights the current section. */
@@ -102,7 +103,8 @@ export function Header() {
         </nav>
 
         {/* Right: terminal launcher + logo — the preloader logo lands exactly on the logo */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(OPEN_TERMINAL))}
@@ -124,7 +126,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-(--header-h) h-[calc(100dvh-var(--header-h))] bg-bg px-4 py-10 md:hidden"
+        className="fixed inset-x-0 top-(--header-h) h-[calc(100dvh-var(--header-h))] overflow-y-auto bg-bg px-4 py-8 sm:py-10 md:hidden"
       >
         <ol className="space-y-6">
           {site.nav.map((item, i) => (

@@ -18,9 +18,9 @@ export default function ProjectsPage() {
     <>
       <Header />
       <main id="main">
-        <section className="relative h-svh min-h-[560px] overflow-hidden">
+        <section className="projects-stage relative h-svh min-h-[560px] overflow-hidden">
           <h1 className="sr-only">Projects</h1>
-          <div className="pointer-events-none absolute inset-x-0 top-(--header-h) z-10 px-4 pt-6 sm:px-8">
+          <div className="projects-breadcrumbs pointer-events-none absolute inset-x-0 top-(--header-h) z-10 px-4 pt-6 sm:px-8">
             <div className="mx-auto flex w-full max-w-6xl items-baseline justify-between font-mono text-sm">
               <Link href="/#projects" className="pointer-events-auto text-muted hover:text-accent-strong">
                 ← cd ~

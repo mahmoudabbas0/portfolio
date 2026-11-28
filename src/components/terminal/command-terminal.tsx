@@ -85,11 +85,24 @@ export function CommandTerminal() {
     if (!open) return;
     const unlock = lockScroll();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const focusInput = () => input.current?.focus({ preventScroll: true });
+    let reveal: gsap.core.Tween | undefined;
     if (!reduced) {
-      gsap.fromTo(panel.current, { autoAlpha: 0, y: 16, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" });
+      reveal = gsap.fromTo(panel.current, { autoAlpha: 0, y: 16, scale: 0.97 }, {
+        autoAlpha: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.35,
+        ease: "power3.out",
+        onComplete: focusInput,
+      });
+    } else {
+      focusInput();
     }
-    input.current?.focus();
-    return unlock;
+    return () => {
+      reveal?.kill();
+      unlock();
+    };
   }, [open]);
 
   // Keep the newest output in view

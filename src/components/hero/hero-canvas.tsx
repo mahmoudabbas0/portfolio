@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useMediaQuery } from "@/lib/use-media-query";
@@ -25,7 +24,7 @@ export function HeroCanvas() {
   const resolveReady = useRef<(() => void) | null>(null);
   const [active, setActive] = useState(true);
   const reduced = useReducedMotion();
-  // Phones get a pre-rendered image instead of WebGL (three.js costs seconds of CPU on mobile).
+  // Phones skip the 3D scene entirely.
   const phone = useMediaQuery("(max-width: 767px)");
   const webgl = phone === false;
 
@@ -65,7 +64,7 @@ export function HeroCanvas() {
   // Scroll: progress for the scatter + fade the copy out
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       ScrollTrigger.create({
         trigger: "#hero",
         start: "top top",
@@ -93,11 +92,6 @@ export function HeroCanvas() {
           reduced={reduced}
           onReady={onReady}
         />
-      )}
-      {phone && (
-        <div className="toys-float absolute inset-x-0 bottom-[7vh] mx-auto w-[min(94vw,520px)]">
-          <Image src="/hero/toys.png" alt="" width={1200} height={825} sizes="94vw" priority={false} />
-        </div>
       )}
     </div>
   );

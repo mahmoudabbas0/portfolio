@@ -17,26 +17,33 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line">
       <BugsLayer />
 
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-12 pt-16 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
-        <div>
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-12 pt-16 sm:px-8 grid-cols-[1fr_1fr_1fr_1fr]">
+        <div className="col-span-4  md:col-span-2">
           <div className="flex items-center gap-3">
             <Logo className="size-9 text-fg" blink={false} />
             <span className="text-lg font-semibold">{site.name}</span>
           </div>
           <p className="mt-4 max-w-sm text-fg/60">{site.tagline}</p>
           <p className="mt-6 font-mono text-xs text-muted">
-            press <kbd className="rounded border border-line px-1.5 py-0.5 text-fg">Ctrl K</kbd> for the terminal
+            press{" "}
+            <kbd className="rounded border border-line px-1.5 py-0.5 text-fg">
+              Ctrl K
+            </kbd>{" "}
+            for the terminal
           </p>
         </div>
 
-        <nav aria-label="Footer">
+        <nav aria-label="Footer" className="col-span-2  md:col-span-1">
           <p className="mb-4 font-mono text-xs text-muted">
             <span className="text-accent-strong">~/</span>sitemap
           </p>
           <ul className="space-y-2">
             {site.nav.map((n) => (
               <li key={n.id}>
-                <a href={`/#${n.id}`} className="text-fg/80 transition-colors hover:text-accent-strong">
+                <a
+                  href={`/#${n.id}`}
+                  className="text-fg/80 transition-colors hover:text-accent-strong"
+                >
                   {n.label}
                 </a>
               </li>
@@ -44,7 +51,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2  md:col-span-1">
           <p className="mb-4 font-mono text-xs text-muted">
             <span className="text-accent-strong">~/</span>contact
           </p>
@@ -54,7 +61,9 @@ export function Footer() {
                 <a
                   href={l.href}
                   className="text-fg/80 transition-colors hover:text-accent-strong"
-                  {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  {...(l.href.startsWith("http")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
                 >
                   {l.label}
                 </a>
@@ -65,13 +74,15 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-line/60">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>
-            © {site.year} {site.name}
-          </p>
-          <p>
-            <BugCounter />
-          </p>
+        <div className="mx-auto flex max-w-6xl  gap-3 px-4 py-6 font-mono text-xs text-muted flex-row items-center justify-between sm:px-8">
+          <div className="flex flex-col gap-1 sm:flex-row sm:gap-8">
+            <p>
+              © {site.year} {site.name}
+            </p>
+            <p>
+              <BugCounter />
+            </p>
+          </div>
           <Link href="/#hero" className="hover:text-accent-strong">
             back to top ↑
           </Link>

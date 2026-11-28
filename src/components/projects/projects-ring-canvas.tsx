@@ -410,7 +410,7 @@ function Ring({ assets, count, intro, controlRef, onPresented, onHover }: Omit<P
             letterSpacing={-0.01 * layout.text}
           >
             PROJECTS
-            <meshPhysicalMaterial color="#FF8A4C" roughness={0.28} clearcoat={1} clearcoatRoughness={0.12} />
+            <meshPhysicalMaterial color="#62C7E8" roughness={0.28} clearcoat={1} clearcoatRoughness={0.12} />
           </Text3D>
         </Center>
       </group>
@@ -463,7 +463,7 @@ export default function ProjectsRingCanvas({ running, ...props }: Props) {
       <Environment resolution={128}>
         <Lightformer form="rect" intensity={3} position={[-6, 6, 6]} scale={[7, 4, 1]} />
         <Lightformer form="rect" intensity={1.4} position={[7, 2, 5]} scale={[4, 6, 1]} color="#DDE6FF" />
-        <Lightformer form="ring" intensity={2} position={[0, 5, -7]} scale={5} color="#FF8A4C" />
+        <Lightformer form="ring" intensity={2} position={[0, 5, -7]} scale={5} color="#62C7E8" />
       </Environment>
       <Ring {...props} />
     </Canvas>

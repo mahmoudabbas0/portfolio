@@ -25,6 +25,7 @@ export type Screen = { src: string; width: number; height: number };
 
 export type Experience = {
   hash: string; // fake commit hash shown in the git-log style timeline
+  kind: "work" | "education";
   role: string;
   company: string;
   period: string;
@@ -66,7 +67,7 @@ export const site = {
       "I care about the details people actually feel: fast first loads, solid forms and validation, bilingual RTL/LTR layouts, SEO that holds up, and component systems a team can keep building on. At Nami Tech I own frontend delivery end to end and lead task breakdown across the team.",
       "Before code, I studied civil engineering — I still like building things that stand up.",
     ],
-    portrait: null as string | null, // e.g. "/me.jpg" (drop the file in /public)
+    portrait: "/portrait.jpeg" as string | null,
     stats: [
       { value: 2, suffix: "+", label: "Years experience" },
       { value: 6, suffix: "", label: "Live products" },
@@ -173,8 +174,8 @@ export const site = {
     },
   ] satisfies Project[] as Project[],
 
-  /** Projects stacked on the home page, in this order (slugs from `projects`). The rest are on /projects. */
-  homeProjects: ["ditchit", "joocare", "monsbah"],
+  /** Featured projects shown in the home page tabs. The rest are on /projects. */
+  homeProjects: ["monsbah", "ditchit", "joocare"],
 
   skills: [
     { label: "Languages", items: ["HTML5", "CSS3", "JavaScript", "TypeScript"] },
@@ -191,6 +192,7 @@ export const site = {
   experience: [
     {
       hash: "a3f9c1e",
+      kind: "work",
       role: "Software Engineer — React Developer",
       company: "Nami Tech",
       period: "Jan 2025 — now",
@@ -204,6 +206,7 @@ export const site = {
     },
     {
       hash: "5e1b7d2",
+      kind: "education",
       role: "Frontend & Mobile Cross-Platform Program",
       company: "Information Technology Institute (ITI)",
       period: "Nov 2023 — Apr 2024",
@@ -211,6 +214,7 @@ export const site = {
     },
     {
       hash: "0c4e9a1",
+      kind: "education",
       role: "B.Sc. Civil Engineering",
       company: "Menoufia University",
       period: "2016 — 2021",
@@ -221,8 +225,8 @@ export const site = {
   contact: {
     email: "mahmoudabbas393@gmail.com",
     phone: "+20 128 193 5436",
-    github: { handle: "Mahm0udAbbas", url: "https://github.com/Mahm0udAbbas" },
-    linkedin: { handle: "mahmoud-abbas-45b36a259", url: "https://www.linkedin.com/in/mahmoud-abbas-45b36a259" },
+    github: { handle: "mahmoudabbs", url: "https://github.com/mahmoudabbs" },
+    linkedin: { handle: "mahmoudabbasdev", url: "https://www.linkedin.com/in/mahmoudabbasdev" },
     cv: "/cv.pdf",
   } satisfies Contact,
 

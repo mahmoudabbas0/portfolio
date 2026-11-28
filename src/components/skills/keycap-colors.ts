@@ -3,8 +3,8 @@ export type SkillKey = { name: string; group: number; groupLabel: string };
 
 /** Cap colour + label ink per skill group (cycled). */
 export const CAP_COLORS = [
-  { body: "#FFFFFF", ink: "#111318" },
-  { body: "#FF8A4C", ink: "#111318" },
-  { body: "#2A2D36", ink: "#F2F3F6" },
-  { body: "#AEB4C2", ink: "#111318" },
+  { body: "#FFFFFF", ink: "#0B1D32" },
+  { body: "#62C7E8", ink: "#0B1D32" },
+  { body: "#172E48", ink: "#F8FAFD" },
+  { body: "#A8BED1", ink: "#0B1D32" },
 ];

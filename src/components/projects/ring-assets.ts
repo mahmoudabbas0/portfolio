@@ -24,13 +24,13 @@ export type RingAssets = {
 
 const C = {
   surface: "#ffffff",
-  surface2: "#f6f7f9",
-  bg: "#eef0f4",
-  line: "#d9dde5",
-  fg: "#111318",
-  muted: "#646a78",
-  accent: "#ff9a5c",
-  accentStrong: "#c2410c",
+  surface2: "#eaf2f8",
+  bg: "#f8fafd",
+  line: "#c9d7e4",
+  fg: "#0b1d32",
+  muted: "#52677c",
+  accent: "#62c7e8",
+  accentStrong: "#126584",
 };
 
 const cssVar = (name: string, fallback: string) =>
