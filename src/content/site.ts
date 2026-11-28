@@ -305,6 +305,10 @@ export const site = {
         "Express",
       ],
     },
+    {
+      label: "AI & Orchestration",
+      items: ["Claude Code", "Codex", "OpenCode", "T3 Code"],
+    },
   ] satisfies SkillGroup[],
 
   experience: [
