@@ -13,10 +13,11 @@ const pending = new Set<Promise<unknown>>();
 export function trackAsset<T>(promise: Promise<T>): Promise<T> {
   total++;
   pending.add(promise);
-  promise.finally(() => {
+  const settle = () => {
     done++;
     pending.delete(promise);
-  });
+  };
+  void promise.then(settle, settle);
   return promise;
 }
 

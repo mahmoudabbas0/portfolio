@@ -65,15 +65,17 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number, maxLine
   return lines;
 }
 
-function canvas() {
+function canvas(scale: number) {
   const c = document.createElement("canvas");
-  c.width = FACE_W;
-  c.height = FACE_H;
-  return [c, c.getContext("2d")!] as const;
+  c.width = FACE_W * scale;
+  c.height = FACE_H * scale;
+  const ctx = c.getContext("2d")!;
+  ctx.scale(scale, scale);
+  return [c, ctx] as const;
 }
 
-function drawFront(p: Project, index: number, img: HTMLImageElement | null, sans: string, mono: string) {
-  const [c, ctx] = canvas();
+function drawFront(p: Project, index: number, img: HTMLImageElement | null, sans: string, mono: string, scale: number) {
+  const [c, ctx] = canvas(scale);
   const pad = 56;
   const inner = FACE_W - pad * 2;
 
@@ -166,8 +168,8 @@ function drawFront(p: Project, index: number, img: HTMLImageElement | null, sans
   return c;
 }
 
-function drawBack(p: Project, index: number, sans: string, mono: string) {
-  const [c, ctx] = canvas();
+function drawBack(p: Project, index: number, sans: string, mono: string, scale: number) {
+  const [c, ctx] = canvas(scale);
   ctx.fillStyle = C.surface2;
   ctx.fillRect(0, 0, FACE_W, FACE_H);
   ctx.strokeStyle = C.line;
@@ -218,6 +220,8 @@ const heroShot = (p: Project) => p.media?.type === "image" ? p.media.src : p.scr
 
 /** Font, card faces (drawn once, shared by the 3D cards and their DOM stand-ins). */
 export async function loadRingAssets(projects: Project[]): Promise<RingAssets> {
+  // Phone cards occupy fewer pixels; smaller canvases also cut GPU texture memory by 75%.
+  const scale = window.matchMedia("(max-width: 767px)").matches ? 0.5 : 1;
   const sans = cssVar("--font-geist-sans", "ui-sans-serif, system-ui, sans-serif");
   const mono = cssVar("--font-jetbrains-mono", "ui-monospace, monospace");
   const [font, images] = await Promise.all([
@@ -228,8 +232,8 @@ export async function loadRingAssets(projects: Project[]): Promise<RingAssets> {
     document.fonts.load(`500 28px ${mono}`),
   ]);
 
-  const fronts = projects.map((p, i) => drawFront(p, i, images[i], sans, mono));
-  const backs = projects.map((p, i) => drawBack(p, i, sans, mono));
+  const fronts = projects.map((p, i) => drawFront(p, i, images[i], sans, mono, scale));
+  const backs = projects.map((p, i) => drawBack(p, i, sans, mono, scale));
   const frontUrls = await Promise.all(
     fronts.map(
       (c) => new Promise<string>((resolve) => c.toBlob((b) => resolve(b ? URL.createObjectURL(b) : c.toDataURL()), "image/webp", 0.92)),

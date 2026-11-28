@@ -90,9 +90,10 @@ type Props = {
   controlRef: React.RefObject<RingControl | null>;
   onPresented: (i: number, box: ScreenBox) => void;
   onHover: (i: number | null) => void;
+  onUnavailable: () => void;
 };
 
-function Ring({ assets, count, intro, controlRef, onPresented, onHover }: Omit<Props, "running">) {
+function Ring({ assets, count, intro, controlRef, onPresented, onHover }: Omit<Props, "running" | "onUnavailable">) {
   const { camera, size, gl } = useThree();
   const cam = camera as THREE.PerspectiveCamera;
   const layout = layoutFor(size.width / size.height);
@@ -449,7 +450,7 @@ function Ring({ assets, count, intro, controlRef, onPresented, onHover }: Omit<P
   );
 }
 
-export default function ProjectsRingCanvas({ running, ...props }: Props) {
+export default function ProjectsRingCanvas({ running, onUnavailable, ...props }: Props) {
   return (
     <Canvas
       frameloop={running ? "always" : "never"}
@@ -457,6 +458,9 @@ export default function ProjectsRingCanvas({ running, ...props }: Props) {
       camera={{ position: [0, 4, 20], fov: 32 }}
       gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping }}
       style={{ touchAction: "pan-y" }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener("webglcontextlost", onUnavailable, { once: true });
+      }}
     >
       <ambientLight intensity={0.55} />
       <directionalLight position={[-5, 9, 7]} intensity={1.8} color="#FFF4E6" />

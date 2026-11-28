@@ -8,6 +8,7 @@ import type { Project } from "@/content/site";
 import { trackAsset } from "@/lib/asset-gate";
 import { PRELOADER_DONE, isPreloading } from "@/lib/lenis";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { whenPreloaderDone } from "@/lib/preloader-ready";
 import { CARD_RADIUS, CARD_W, loadRingAssets, type RingAssets } from "./ring-assets";
 import type { RingControl, ScreenBox } from "./projects-ring-canvas";
 import { ProjectTabs } from "./project-tabs";
@@ -34,6 +35,7 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
   const control = useRef<RingControl | null>(null);
   const opened = useRef<string | null>(null);
   const [assets, setAssets] = useState<RingAssets | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
   const [inView, setInView] = useState(true);
   // Hold the intro until the preloader has handed the page over.
   const [intro, setIntro] = useState(() => typeof document !== "undefined" && !isPreloading());
@@ -42,9 +44,23 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
   useEffect(() => {
     if (reduced) return;
     let alive = true;
-    trackAsset(loadRingAssets(projects)).then((a) => alive && setAssets(a), () => {});
+    const timeout = window.setTimeout(() => {
+      if (alive) setUnavailable(true);
+    }, 15000);
+    trackAsset(loadRingAssets(projects)).then(
+      (a) => {
+        if (!alive) return;
+        window.clearTimeout(timeout);
+        setAssets(a);
+      },
+      () => {
+        if (alive) setUnavailable(true);
+        window.clearTimeout(timeout);
+      },
+    );
     return () => {
       alive = false;
+      window.clearTimeout(timeout);
     };
   }, [reduced, projects]);
 
@@ -55,9 +71,14 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
 
   useEffect(() => {
     if (intro) return;
-    const go = () => setIntro(true);
-    window.addEventListener(PRELOADER_DONE, go, { once: true });
-    return () => window.removeEventListener(PRELOADER_DONE, go);
+    return whenPreloaderDone(
+      isPreloading,
+      (ready) => {
+        window.addEventListener(PRELOADER_DONE, ready);
+        return () => window.removeEventListener(PRELOADER_DONE, ready);
+      },
+      () => setIntro(true),
+    );
   }, [intro]);
 
   useEffect(() => {
@@ -66,7 +87,7 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
-  }, [reduced]);
+  }, [reduced, unavailable]);
 
   // The card is presented: show its DOM stand-in exactly over it and open the overlay route.
   const onPresented = useCallback(
@@ -105,6 +126,14 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
   }, [pathname]);
 
   if (reduced) return <ProjectTabs projects={projects} />;
+  if (unavailable) return (
+    <div className="absolute inset-0 overflow-y-auto px-4 pb-12 pt-[calc(var(--header-h)+5rem)] sm:px-8" data-ring-fallback>
+      <div className="mx-auto max-w-6xl">
+        <p className="mb-5 font-mono text-sm text-muted">Choose a project</p>
+        <ProjectTabs projects={projects} />
+      </div>
+    </div>
+  );
 
   const overlayOpen = pathname !== HERE;
 
@@ -125,6 +154,7 @@ export function ProjectsRing({ projects }: { projects: Project[] }) {
             controlRef={control}
             onPresented={onPresented}
             onHover={setHovered}
+            onUnavailable={() => setUnavailable(true)}
           />
         )}
       </div>
